@@ -2,7 +2,30 @@
 ## License Plate Detection using OpenCV and Haar Cascade Classifier
 ## Name : DEVI S
 ## Reg.no : 212225100008
+## Aim
+To implement a License Plate Detection system using OpenCV and Haar Cascade Classifier, draw bounding boxes, crop the detected region, and blur the license plate to improve privacy. The detection accuracy is improved by tuning Haar Cascade parameters.
 
+## Software Used
+Python 3.7 or above  
+OpenCV (opencv-python)  
+NumPy  
+Matplotlib  
+Jupyter Notebook (Anaconda)  
+Haar Cascade File: haarcascade_russian_plate_number.xml
+
+## Algorithm
+Import necessary libraries such as OpenCV and Matplotlib  
+Read the input vehicle image  
+Convert the original image to grayscale for faster computation  
+Load the Haar Cascade classifier for license plate detection  
+Detect license plate using detectMultiScale function  
+Draw rectangle around detected area  
+Crop the detected region using numpy slicing with (x, y, w, h) values  
+Apply median blurring on the cropped region  
+Replace the original region with blurred version  
+Display final result using Matplotlib
+
+## Program
 
 ```
 import cv2
@@ -86,6 +109,21 @@ def blur_plate(img):
     
     return plate_img
 ```
+
+## Output
+
 <img width="735" height="655" alt="image" src="https://github.com/user-attachments/assets/870acf0e-c442-47c3-bfb2-718f5d0c93e0" />
 
 <img width="706" height="627" alt="image" src="https://github.com/user-attachments/assets/af5dac23-3772-47a0-976d-86eeb7ba2880" />
+
+## Modification Done
+
+Parameter tuning was performed by adjusting scaleFactor and minNeighbors values in detectMultiScale to improve accuracy and reduce false detections. Median blur was applied to protect license plate information.
+
+## Result
+
+The License Plate Detection system was successfully implemented using OpenCV and Haar Cascade. The detected license plate region was blurred using median filtering. The modified values improved overall detection performance and output quality.
+
+## Conclusion
+
+This workshop demonstrates how classical computer vision methods like Haar Cascades can be used for real-time applications such as automated toll systems, smart parking, and traffic surveillance. Proper preprocessing and parameter tuning significantly improve detection results.
